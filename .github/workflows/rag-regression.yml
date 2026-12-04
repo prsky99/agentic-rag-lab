@@ -10,6 +10,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+      # ubuntu-latest 러너가 ubuntu-26.04로 바뀌며 기본 Python이 3.13 이상이 되었습니다.
+      # requirements.txt의 fastembed==0.4.2는 Requires-Python <3.13 이라 그대로는 설치가 실패합니다.
+      # ci.yml과 같이 3.12로 고정합니다(고정을 풀려면 fastembed 등 버전을 함께 올려야 합니다).
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12"}
       - run: pip install -r requirements-eval.txt
       - run: |
           python eval/run_subset.py --subset eval/ci/regression_subset.json \
